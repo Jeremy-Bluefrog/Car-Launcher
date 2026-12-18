@@ -1,0 +1,24 @@
+# Build outputs
+build/
+app/build/
+*.apk
+*.aab
+*.dex
+*.class
+
+# Signing (never commit)
+*.keystore
+*.jks
+*password*
+
+# Native / binary libraries (obtain separately, see README)
+*.so
+*.jar
+
+# Local
+local.properties
+.gradle/
+.idea/
+*.iml
+*.muse-github-snapshot-sync.json
+*.muse-github-snapshot-sync.json.tmp-*

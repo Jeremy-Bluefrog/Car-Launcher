@@ -1,0 +1,3 @@
+plugins { id 'com.android.application' }
+android { namespace 'com.kuo.carlauncher'; compileSdk 34; defaultConfig { applicationId 'com.kuo.carlauncher'; minSdk 29; targetSdk 34; versionCode 45; versionName '4.23' } }
+// 離線語音：whisper.cpp + llama.cpp 原生函式庫在 src/main/jniLibs（MIT，見 app/libs/NOTICE.txt），無 Java 依賴。

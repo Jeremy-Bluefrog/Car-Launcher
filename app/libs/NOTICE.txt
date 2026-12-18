@@ -1,0 +1,23 @@
+Third-party libraries bundled for offline voice:
+- whisper.cpp (ggml-org) — MIT License — https://github.com/ggml-org/whisper.cpp
+  jniLibs/*/libcarwhisper.so (own JNI wrapper statically linking whisper.cpp/ggml,
+  source in app/src/main/cpp/carwhisper.cpp)
+- llama.cpp (ggml-org) — MIT License — https://github.com/ggml-org/llama.cpp
+  jniLibs/arm64-v8a/libllama.so, libggml*.so, libcarllm.so (own JNI wrapper,
+  source in app/src/main/cpp/carllm.cpp)
+
+Models are NOT bundled; user downloads/imports in app settings, and may
+customize model files/URLs freely. Default recommendations:
+- Whisper tiny/base/small ggml quantizations (OpenAI Whisper, MIT;
+  converted by ggml-org, https://huggingface.co/ggerganov/whisper.cpp)
+- Gemma 3 270m-it / 1b-it GGUF quantizations (Google Gemma).
+  Gemma is provided under and subject to the Gemma Terms of Use
+  found at ai.google.dev/gemma/terms. Use of Gemma models is subject
+  to the Gemma Prohibited Use Policy.
+
+BRouter 1.7.10 (brouter-1.7.10-ro.jar, profiles2/car-fast.brf,
+car-eco.brf, lookups.dat)
+Copyright (c) 2019 BRouter contributors
+Licensed under the MIT License: https://github.com/abrensch/brouter
+Road-network data (.rd5, downloaded/imported by the user, not bundled)
+is derived from OpenStreetMap, (c) OpenStreetMap contributors, ODbL.
