@@ -3,11 +3,10 @@
 # 版本單一來源：app/build.gradle。全部驗證通過後才 mv 交付，失敗不覆寫舊版。
 set -euo pipefail
 cd "$(dirname "$0")"
-SDK=~/workspace/tools/android-sdk
+SDK=${SDK:-$HOME/workspace/tools/android-sdk}
 BT=$SDK/build-tools/34.0.0
 AJ=$SDK/platforms/android-34/android.jar
-export JAVA_HOME=~/workspace/tools/jdk
-export PATH=$JAVA_HOME/bin:$PATH
+if [ -d ~/workspace/tools/jdk ] && [ -z "${CI:-}" ]; then export JAVA_HOME=~/workspace/tools/jdk; export PATH=$JAVA_HOME/bin:$PATH; fi
 VERSION_CODE=$(grep -o 'versionCode [0-9]*' app/build.gradle | grep -o '[0-9]*')
 VERSION_NAME=$(grep -o "versionName '[^']*'" app/build.gradle | cut -d"'" -f2)
 [ -n "$VERSION_CODE" ] && [ -n "$VERSION_NAME" ] || { echo "版本解析失敗"; exit 1; }
@@ -36,7 +35,7 @@ cp -r app/src/main/jniLibs/* "$BUILD/lib/"
 (cd "$BUILD" && zip -q -9 -r unsigned.apk lib)
 $BT/zipalign -f 4 "$BUILD/unsigned.apk" "$BUILD/aligned.apk"
 $BT/zipalign -c 4 "$BUILD/aligned.apk"
-$BT/apksigner sign --ks ~/workspace/tools/debug.keystore --ks-pass pass:android \
+$BT/apksigner sign --ks "${KEYSTORE:-$HOME/workspace/tools/debug.keystore}" --ks-pass pass:android \
   --key-pass pass:android --out "$BUILD/signed.apk" "$BUILD/aligned.apk"
 BADGING=$($BT/aapt dump badging "$BUILD/signed.apk")
 echo "$BADGING" | head -5
@@ -52,6 +51,7 @@ grep -q " assets/profiles2/car-fast.brf$" <<<"$LISTING" || { echo "缺少算路 
 for so in lib/arm64-v8a/libcarwhisper.so lib/arm64-v8a/libcarllm.so lib/arm64-v8a/libllama.so lib/armeabi-v7a/libcarwhisper.so; do
   grep -q " $so\$" <<<"$LISTING" || { echo "缺少 $so"; exit 1; }
 done
-mv "$BUILD/signed.apk" ~/workspace/car-launcher-debug.apk
-ls -la ~/workspace/car-launcher-debug.apk
+APK_OUT=${APK_OUT:-$HOME/workspace/car-launcher-debug.apk}
+mv "$BUILD/signed.apk" "$APK_OUT"
+ls -la "$APK_OUT"
 echo "OK $VERSION_NAME ($VERSION_CODE)"
